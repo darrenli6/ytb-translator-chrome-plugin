@@ -1,15 +1,42 @@
-<svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_305_516)">
-<g clip-path="url(#clip1_305_516)">
-<path d="M49.0229 69.1875C54.1272 69.1875 58.265 65.0497 58.265 59.9454V50.7033H59.9454C65.0497 50.7033 69.1875 46.5655 69.1875 41.4612C69.1875 36.357 65.0497 32.2191 59.9454 32.2191H58.265V22.9771C58.265 17.8728 54.1272 13.735 49.0229 13.735H39.7809V12.0546C39.7809 6.95032 35.643 2.8125 30.5388 2.8125C25.4345 2.8125 21.2967 6.95032 21.2967 12.0546V13.735H12.0546C6.95032 13.735 2.8125 17.8728 2.8125 22.9771V32.2191H4.49288C9.59714 32.2191 13.735 36.357 13.735 41.4612C13.735 46.5655 9.59714 50.7033 4.49288 50.7033H2.8125V69.1875H21.2967V67.5071C21.2967 62.4029 25.4345 58.265 30.5388 58.265C35.643 58.265 39.7809 62.4029 39.7809 67.5071V69.1875H49.0229Z" stroke="#67D55E" stroke-width="5.625"/>
-</g>
-</g>
-<defs>
-<clipPath id="clip0_305_516">
-<rect width="72" height="72" fill="white"/>
-</clipPath>
-<clipPath id="clip1_305_516">
-<rect width="72" height="72" fill="white"/>
-</clipPath>
-</defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d1825"/>
+      <stop offset="100%" stop-color="#060a10"/>
+    </linearGradient>
+    <linearGradient id="play" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0891b2"/>
+    </linearGradient>
+    <linearGradient id="sub" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="128" height="128" rx="26" fill="url(#bg)"/>
+  <rect x="1" y="1" width="126" height="126" rx="25" fill="none" stroke="#1e3348" stroke-width="1.5"/>
+
+  <!-- Ambient glow -->
+  <circle cx="58" cy="50" r="38" fill="#22d3ee" opacity="0.06"/>
+
+  <!-- Play button (centered, slightly above middle) -->
+  <polygon points="38,24 38,76 96,50" fill="url(#play)"/>
+
+  <!-- Inner highlight on play button -->
+  <polygon points="38,24 38,44 62,34" fill="#fff" opacity="0.12"/>
+
+  <!-- Subtitle divider -->
+  <rect x="14" y="91" width="100" height="1" rx="0.5" fill="#1a3048"/>
+
+  <!-- Original subtitle line (grey) -->
+  <rect x="14" y="100" width="50" height="5" rx="2.5" fill="#1e3552"/>
+
+  <!-- Translation subtitle line (cyan) -->
+  <rect x="14" y="111" width="78" height="5" rx="2.5" fill="url(#sub)"/>
+
+  <!-- Small indicator dot (synced / active marker) -->
+  <circle cx="108" cy="103" r="4" fill="#22d3ee" opacity="0.55"/>
+  <circle cx="108" cy="103" r="2" fill="#22d3ee" opacity="0.9"/>
 </svg>

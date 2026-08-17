@@ -80,7 +80,9 @@ async function translateLines(lines: string[]) {
   const data = await response.json() as { choices: Array<{ message: { content: string } }> };
   const content = data.choices[0]?.message?.content ?? '{}';
   const parsed = JSON.parse(content) as { translations?: string[] };
-  const translations = parsed.translations ?? [];
+  const translations = (parsed.translations ?? []).map((t) =>
+    t.replace(/^\s*\d+[.、．\)）]\s*/, '').trim(),
+  );
 
   while (translations.length < lines.length) translations.push('');
   return { translations: translations.slice(0, lines.length) };
