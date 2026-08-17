@@ -1,7 +1,15 @@
+// Subtitle cache TTL: 7 days
+const CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
+interface TranscriptCache {
+  data: Record<string, unknown>;
+  cachedAt: number;
+}
+
 export default defineBackground(() => {
   browser.runtime.onMessage.addListener((message) => {
     if (message?.type === 'supadata-transcript') {
-      return fetchTranscript(message.url, message.lang);
+      return fetchTranscript(message.url, message.force === true);
     }
     if (message?.type === 'translate-lines') {
       return translateLines(message.lines as string[]);
@@ -9,7 +17,49 @@ export default defineBackground(() => {
   });
 });
 
-async function fetchTranscript(url: string, lang?: string) {
+// ── Cache helpers ─────────────────────────────────────────────────────────────
+
+function videoIdFromUrl(url: string): string | null {
+  try {
+    return new URL(url).searchParams.get('v');
+  } catch {
+    return null;
+  }
+}
+
+function cacheKey(videoId: string): string {
+  return `tc_${videoId}`;
+}
+
+async function readCache(videoId: string): Promise<Record<string, unknown> | null> {
+  const key = cacheKey(videoId);
+  const stored = await browser.storage.local.get(key);
+  const entry = stored[key] as TranscriptCache | undefined;
+  if (!entry) return null;
+  if (Date.now() - entry.cachedAt > CACHE_TTL_MS) {
+    // Expired — evict in background
+    browser.storage.local.remove(key);
+    return null;
+  }
+  return entry.data;
+}
+
+async function writeCache(videoId: string, data: Record<string, unknown>): Promise<void> {
+  const entry: TranscriptCache = { data, cachedAt: Date.now() };
+  await browser.storage.local.set({ [cacheKey(videoId)]: entry });
+}
+
+// ── Transcript fetch (with cache) ─────────────────────────────────────────────
+
+async function fetchTranscript(url: string, force = false) {
+  const videoId = videoIdFromUrl(url);
+
+  // Return cache unless force-refresh requested
+  if (videoId && !force) {
+    const cached = await readCache(videoId);
+    if (cached) return { ...cached, fromCache: true };
+  }
+
   const stored = await browser.storage.local.get('supadataApiKey');
   const apiKey = (stored.supadataApiKey as string | undefined)?.trim();
 
@@ -20,7 +70,6 @@ async function fetchTranscript(url: string, lang?: string) {
   }
 
   const params = new URLSearchParams({ url, mode: 'auto' });
-  if (lang) params.set('lang', lang);
 
   const response = await fetch(`https://api.supadata.ai/v1/transcript?${params}`, {
     headers: { 'x-api-key': apiKey, accept: 'application/json' },
@@ -34,8 +83,14 @@ async function fetchTranscript(url: string, lang?: string) {
   };
   if (!response.ok) throw new Error(body.message || `Supadata 请求失败（${response.status}）`);
   if (body.jobId) throw new Error('字幕正在生成，请稍后再次点击获取字幕。');
+
+  // Persist to cache
+  if (videoId) await writeCache(videoId, body as Record<string, unknown>);
+
   return body;
 }
+
+// ── Translation ───────────────────────────────────────────────────────────────
 
 async function translateLines(lines: string[]) {
   const stored = await browser.storage.local.get('deepseekApiKey');
