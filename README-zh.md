@@ -28,6 +28,10 @@
   <img src="public/t.png" alt="SubSync 界面截图" width="860" />
 </p>
 
+<p align="center">
+  <img src="public/zsxq.png" alt="zsxq" width="860" />
+</p>
+
 ## ✨ 功能特性
 
 - **自动加载** — 打开 YouTube 视频后，侧边栏自动获取字幕，无需手动操作

@@ -28,6 +28,10 @@
   <img src="public/t.png" alt="SubSync Screenshot" width="860" />
 </p>
 
+<p align="center">
+  <img src="public/zsxq.png" alt="SubSync Screenshot" width="860" />
+</p>
+
 ## ✨ Features
 
 - **Auto-load** — Subtitles are fetched automatically when you open a YouTube video
