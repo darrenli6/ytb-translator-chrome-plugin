@@ -29,7 +29,7 @@
 </p>
 
 <p align="center">
-  <img src="public/zsxq.png" alt="SubSync Screenshot" width="860" />
+  <img src="public/zsxq.png" alt="zsxq" width="860" />
 </p>
 
 ## ✨ Features

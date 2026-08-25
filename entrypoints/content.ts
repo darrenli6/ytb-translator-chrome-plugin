@@ -290,9 +290,6 @@ function initPanel(shadow: ShadowRoot) {
       seekVideo(Number(ts.dataset.offset));
     }
   });
-
-  // Auto-load on mount
-  setTimeout(() => doLoad(), 800);
 }
 
 // ── Video sync ────────────────────────────────────────────────────────────────
@@ -670,9 +667,9 @@ const markup = `
         <span class="s-offset-val setting-val">0s</span>
       </div>
     </div>
-    <div class="status" data-type="idle">正在自动加载字幕…</div>
+    <div class="status" data-type="idle">点击 ↺ 按钮手动加载字幕</div>
     <div class="meta"></div>
-    <section class="content"><div class="empty">正在加载…</div></section>
+    <section class="content"><div class="empty">请点击右上角 ↺ 按钮加载字幕</div></section>
     <div class="footer">Supadata · DeepSeek · 可在扩展弹窗中设置 API Key</div>
   </div>
 </div>`;
